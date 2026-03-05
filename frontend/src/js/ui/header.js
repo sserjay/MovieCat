@@ -1,3 +1,5 @@
+import { initLogout } from "../auth/auth_controllers.js";
+
 const header = document.querySelector(".header");
 const headerCta = document.querySelector(".header__cta");
 const headerInfo = document.querySelector(".header__info");
@@ -17,6 +19,11 @@ const headerAuthCheck = () => {
     registerLink.textContent = "Sign Up";
     headerCta.appendChild(registerLink);
   } else {
+    const logoutLink = document.createElement("a");
+    logoutLink.classList.add("header__link", "btn-logout");
+    logoutLink.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i>`;
+    headerCta.appendChild(logoutLink);
+
     const profileLink = document.createElement("a");
     profileLink.href = "./profile.html";
     profileLink.classList.add("header__link");
@@ -51,6 +58,15 @@ const headerMenuToggle = () => {
     updateHeaderBtn();
   });
 };
+
+document.addEventListener("click", async (e) => {
+  const button = e.target.closest(".btn-logout");
+  if (!button) return;
+
+  if (button.classList.contains("btn-logout")) {
+    await initLogout();
+  }
+});
 
 export function initHeader() {
   if (!header) return;

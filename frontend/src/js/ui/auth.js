@@ -17,6 +17,7 @@ export const initShowPassword = () => {
 export const initPasswordStrength = () => {
   const passwordInput = document.getElementById("password");
   const strengthList = document.querySelector(".form__strength--list");
+  const formStrength = document.querySelector(".form__strength");
 
   if (!passwordInput || !strengthList) return;
 
@@ -54,6 +55,11 @@ export const initPasswordStrength = () => {
 
   passwordInput.addEventListener("input", () => {
     const value = passwordInput.value;
+    if (value.length > 0) {
+      formStrength.classList.add("active");
+    } else {
+      formStrength.classList.remove("active");
+    }
 
     requirements.forEach((req, index) => {
       const isValid = req.test(value);

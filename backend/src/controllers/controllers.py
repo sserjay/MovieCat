@@ -3,6 +3,7 @@ from ..extensions import db, bcrypt
 from ..models.user import User, UserListItem
 import requests
 from ..config import Config
+import re
 
 TMDB_BASE_URL = Config.TMDB_BASE_URL
 TMDB_API_KEY = Config.TMDB_API_KEY
@@ -12,9 +13,21 @@ def register(data):
     # Check if all fields are filled
     if not data or not data.get("username") or not data.get("email") or not data.get("password"):
         return {"message": "Fill in all fields"}, 400
+    
+    # Check regex for username and email
+    username_regex = r'^[a-zA-Z]+$'
+    email_regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
+    if not re.fullmatch(username_regex, data["username"]):
+        return {"message": "Username must only contain letters"}, 400
+
+    if not re.fullmatch(email_regex, data["email"]):
+        return {"message": "Invalid email format"}, 400
+    
     # Check if username or email already exists
     if User.query.filter((User.email == data["email"]) |(User.username == data["username"])).first():
         return {"message": "Username or email already exists"}, 409
+
     # Create user
     user = User(
         username=data["username"],
@@ -33,7 +46,6 @@ def register(data):
         "email": user.email,
         "token": create_access_token(identity=str(user.id))
     }, 201
-
 
 def login(data):
     # Check if all fields are filled

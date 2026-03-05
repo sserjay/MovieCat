@@ -102,12 +102,15 @@ export async function initProfile() {
 
     if (!res.ok) {
       notyf.error(data.message || "Something went wrong");
+      localStorage.removeItem("token");
       return;
     }
 
     return data;
   } catch (error) {
     notyf.error("Server error. Please try again later.");
+    localStorage.removeItem("token");
+    return null;
   }
 }
 

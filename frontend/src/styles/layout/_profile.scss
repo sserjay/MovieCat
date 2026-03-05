@@ -1,8 +1,4 @@
 .profile {
-  height: 70vh;
-  @media screen and (max-width: 480px) {
-    height: 100vh;
-  }
   &__details {
     display: flex;
     flex-wrap: wrap;
@@ -55,6 +51,7 @@
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
     width: 100%;
+    margin-bottom: 1rem;
   }
   &__stat {
     background-color: var(--bg-secondary);

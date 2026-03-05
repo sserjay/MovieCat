@@ -2,9 +2,7 @@
 export function checkAuth() {
   const token = localStorage.getItem("token");
 
-  if (!token) {
-    return null;
-  }
+  if (!token) return;
 
   return { token };
 }
