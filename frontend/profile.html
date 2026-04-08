@@ -83,19 +83,27 @@
           <div class="modal__content">
             <h2 class="modal__title">Update Account</h2>
 
-            <form id="updateForm">
+            <form id="updateForm" class="form-update">
               <input type="text" name="username" placeholder="New Username" />
               <input type="email" name="email" placeholder="New Email" />
-              <input
-                type="password"
-                name="new_password"
-                placeholder="New Password"
-              />
-              <input
-                type="password"
-                name="current_password"
-                placeholder="Current Password"
-              />
+              <div class="form-update__group">
+                <input
+                  type="password"
+                  name="new_password"
+                  id="password"
+                  placeholder="New Password"
+                />
+                <button type="button" class="btn-icon btn-password">
+                  Show <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <div class="form-update__group">
+                <input
+                  type="password"
+                  name="current_password"
+                  placeholder="Current Password"
+                />
+              </div>
 
               <div class="modal__actions">
                 <button type="button" class="btn btn-secondary btn-close">

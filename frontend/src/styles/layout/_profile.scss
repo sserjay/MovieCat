@@ -101,7 +101,7 @@
   display: none;
 }
 
-#updateForm {
+.form-update {
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -117,5 +117,15 @@
     font-size: 1.125rem;
     font-family: inherit;
     outline: none;
+  }
+  &__group {
+    display: flex;
+    position: relative;
+    button {
+      position: absolute;
+      top: 20px;
+      right: 10px;
+      z-index: 10;
+    }
   }
 }

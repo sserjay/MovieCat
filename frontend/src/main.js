@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
       break;
     case "profile":
       displayProfile();
+      initShowPassword();
       break;
     case "home":
       initHome();
