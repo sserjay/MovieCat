@@ -1,4 +1,8 @@
-import { initProfile, deleteAccount } from "../auth/auth_controllers.js";
+import {
+  initProfile,
+  deleteAccount,
+  updateAccount,
+} from "../auth/auth_controllers.js";
 import { fetchUserlist } from "../controllers/userlist_controller.js";
 
 // Display the user profile
@@ -18,6 +22,7 @@ const displayProfileStats = async () => {
     </div>
     <div class="profile__cta">
         <button class="btn btn-delete">Delete Account</button>
+        <button class="btn btn-secondary btn-update">Update Details</button>
     </div>
     `;
 };
@@ -98,13 +103,47 @@ const displayUserlist = async () => {
     : "No items Saved";
 };
 
-// Logout and delete account
+const modal = document.getElementById("updateModal");
+const form = document.getElementById("updateForm");
+
+// Submit form
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = {
+    username: form.username.value,
+    email: form.email.value,
+    new_password: form.new_password.value,
+    current_password: form.current_password.value,
+  };
+
+  // Remove empty fields (clean request)
+  Object.keys(formData).forEach((key) => {
+    if (!formData[key]) delete formData[key];
+  });
+
+  const res = await updateAccount(formData);
+
+  if (res) {
+    modal.classList.add("hidden");
+    displayProfileStats(); // refresh UI
+  }
+});
+
+// Update and delete account
 document.addEventListener("click", async (e) => {
-  const button = e.target.closest(".btn-logout, .btn-delete");
+  const button = e.target.closest(".btn-update, .btn-delete, .btn-close");
   if (!button) return;
 
   if (button.classList.contains("btn-delete")) {
     await deleteAccount();
+  }
+  if (e.target.closest(".btn-update")) {
+    modal.classList.remove("hidden");
+  }
+
+  if (e.target.closest(".btn-close")) {
+    modal.classList.add("hidden");
   }
 });
 

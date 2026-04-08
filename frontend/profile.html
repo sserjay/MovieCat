@@ -79,6 +79,33 @@
             </div>
           </div>
         </section>
+        <div class="modal hidden" id="updateModal">
+          <div class="modal__content">
+            <h2 class="modal__title">Update Account</h2>
+
+            <form id="updateForm">
+              <input type="text" name="username" placeholder="New Username" />
+              <input type="email" name="email" placeholder="New Email" />
+              <input
+                type="password"
+                name="current_password"
+                placeholder="Current Password"
+              />
+              <input
+                type="password"
+                name="new_password"
+                placeholder="New Password"
+              />
+
+              <div class="modal__actions">
+                <button type="button" class="btn btn-secondary btn-close">
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
       </main>
       <footer class="footer">
         <div class="container">

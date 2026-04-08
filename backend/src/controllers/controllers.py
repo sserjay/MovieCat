@@ -8,15 +8,18 @@ import re
 TMDB_BASE_URL = Config.TMDB_BASE_URL
 TMDB_API_KEY = Config.TMDB_API_KEY
 
+# REGEX
+username_regex = r'^[a-zA-Z]+$'
+email_regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+
 # AUTH CONTROLLERS
+# CREATE
 def register(data):
     # Check if all fields are filled
     if not data or not data.get("username") or not data.get("email") or not data.get("password"):
         return {"message": "Fill in all fields"}, 400
     
     # Check regex for username and email
-    username_regex = r'^[a-zA-Z]+$'
-    email_regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
 
     if not re.fullmatch(username_regex, data["username"]):
         return {"message": "Username must only contain letters"}, 400
@@ -64,7 +67,7 @@ def login(data):
         "token": create_access_token(identity=str(user.id))
     }, 200
 
-
+# READ
 def profile(user_id):
     # Check if user exists
     user = User.query.get(user_id)
@@ -82,8 +85,7 @@ def profile(user_id):
 def logout():
     return {"message": "Logout successful"}, 200
 
-
-
+# DELETE
 def delete(user_id):
     # Check if user exists
     user = User.query.get(user_id)
@@ -95,6 +97,60 @@ def delete(user_id):
     db.session.commit()
     # Return message
     return {"message": "Account deleted successfully"}, 200
+
+# UPDATE
+def update(user_id, data):
+    # Check if user exists
+    user = User.query.get(user_id)
+
+    if not user:
+        return {"message": "User not found"}, 404
+
+    # Check Password
+    current_password = data.get("current_password")
+    if not current_password or not bcrypt.check_password_hash(user.password, current_password):
+        return {"message": "Current password is incorrect"}, 401
+
+    # Update Username
+    if "username" in data:
+        if not re.fullmatch(username_regex, data["username"]):
+            return {"message": "Username must only contain letters"}, 400
+
+        # Check if username already taken
+        if User.query.filter(User.username == data["username"], User.id != user_id).first():
+            return {"message": "Username already taken"}, 409
+
+        user.username = data["username"]
+
+    # Update Email
+    if "email" in data:
+        if not re.fullmatch(email_regex, data["email"]):
+            return {"message": "Invalid email format"}, 400
+
+        # Check if email already taken
+        if User.query.filter(User.email == data["email"], User.id != user_id).first():
+            return {"message": "Email already taken"}, 409
+
+        user.email = data["email"]
+
+    # Update Password
+    if "new_password" in data:
+        if len(data["new_password"]) < 6:
+            return {"message": "Password must be at least 6 characters"}, 400
+
+        user.password = bcrypt.generate_password_hash(
+            data["new_password"]
+        ).decode("utf-8")
+
+    # Save changes
+    db.session.commit()
+
+    return {
+        "id": user.id,
+        "username": user.username,
+        "email": user.email,
+        "message": "User updated successfully"
+    }, 200
 
 # PERSONAL LIST CONTROLLERS
 def fetch_user_list(user_id):

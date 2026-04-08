@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from ..controllers.controllers import register, login, logout, profile, delete, tmdb, fetch_user_list, add_list_item, update_list_item, remove_list_item
+from ..controllers.controllers import register, login, logout, profile, delete, update, tmdb, fetch_user_list, add_list_item, update_list_item, remove_list_item
 
 # AUTH ROUTES
 auth_routes = Blueprint('auth_routes', __name__, url_prefix='/api/auth')
@@ -30,6 +30,14 @@ def logout_route():
 def delete_route():
     user_id = get_jwt_identity()
     return delete(user_id)
+
+@auth_routes.route('/update', methods=['PUT'])
+@jwt_required()
+def update_route():
+    user_id = get_jwt_identity()
+    data = request.get_json()
+
+    return update(user_id, data)
 
 # TMDB ROUTES
 tmdb_routes = Blueprint('tmdb_routes', __name__, url_prefix='/api/tmdb')

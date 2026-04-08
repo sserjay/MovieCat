@@ -157,3 +157,30 @@ export async function deleteAccount() {
     notyf.error("Server error. Please try again later.");
   }
 }
+
+export async function updateAccount(formData) {
+  try {
+    const { token } = checkAuth();
+
+    const res = await fetch(`${apiAuth}/update`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      notyf.error(data.message || "Something went wrong");
+      return;
+    }
+
+    notyf.success("Profile updated!");
+    return data;
+  } catch (error) {
+    notyf.error("Server error. Please try again later.");
+  }
+}
