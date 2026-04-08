@@ -104,31 +104,6 @@ const displayUserlist = async () => {
 };
 
 const modal = document.getElementById("updateModal");
-const form = document.getElementById("updateForm");
-
-// Submit form
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const formData = {
-    username: form.username.value,
-    email: form.email.value,
-    new_password: form.new_password.value,
-    current_password: form.current_password.value,
-  };
-
-  // Remove empty fields (clean request)
-  Object.keys(formData).forEach((key) => {
-    if (!formData[key]) delete formData[key];
-  });
-
-  const res = await updateAccount(formData);
-
-  if (res) {
-    modal.classList.add("hidden");
-    displayProfileStats(); // refresh UI
-  }
-});
 
 // Update and delete account
 document.addEventListener("click", async (e) => {
@@ -138,13 +113,43 @@ document.addEventListener("click", async (e) => {
   if (button.classList.contains("btn-delete")) {
     await deleteAccount();
   }
-  if (e.target.closest(".btn-update")) {
+
+  if (button.classList.contains("btn-update")) {
     modal.classList.remove("hidden");
   }
 
-  if (e.target.closest(".btn-close")) {
+  if (button.classList.contains("btn-close")) {
     modal.classList.add("hidden");
   }
+});
+
+// Submit form
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("updateForm");
+
+  if (!form) return; // safety
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = {
+      username: form.username.value,
+      email: form.email.value,
+      new_password: form.new_password.value,
+      current_password: form.current_password.value,
+    };
+
+    Object.keys(formData).forEach((key) => {
+      if (!formData[key]) delete formData[key];
+    });
+
+    const res = await updateAccount(formData);
+
+    if (res) {
+      modal.classList.add("hidden");
+      displayProfileStats();
+    }
+  });
 });
 
 export const displayProfile = () => {
