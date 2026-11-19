@@ -1,51 +1,105 @@
 .hero {
-  height: 100vh;
+  min-height: 85vh;
   width: 100%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+    align-items: center;
+
+    @media screen and (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
 
   &__wrapper {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    height: 100vh;
-    width: 100%;
+    max-width: 620px;
   }
-  &__details {
+
+  &__badge {
+    display: inline-block;
+    background: var(--bg-gradient, #e50914);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--border-radius-sm);
     margin-bottom: 1rem;
+  }
+
+  &__details {
+    margin-bottom: 1.5rem;
 
     h2 {
-      font-size: clamp(2rem, 4vw, 4rem);
+      font-size: clamp(2.25rem, 4.5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
     }
+
     p {
       font-size: clamp(1rem, 2vw, 1.25rem);
       color: var(--text-secondary);
+      line-height: 1.6;
     }
   }
+
   &__cta {
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     display: flex;
     flex-direction: row;
     gap: 1rem;
     flex-wrap: wrap;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
   }
+
   &__info {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    gap: 0.25rem;
 
     li {
       padding: 0.5rem;
-      font-size: 1.125rem;
+      font-size: 1rem;
       color: var(--text-secondary);
+
       &:nth-child(1) {
         border: 1px solid var(--text-secondary);
         border-radius: var(--border-radius-sm);
-        padding: 0.5rem 1rem;
+        padding: 0.25rem 0.75rem;
+        margin-right: 0.5rem;
       }
     }
+  }
+
+  &__media {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__img {
+    width: 100%;
+    max-height: 640px;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-secondary);
   }
 }
 
