@@ -15,14 +15,34 @@
     padding-top: 0;
   }
 
+  // FIX: 10rem padding on every side leaves almost no room on phones/tablets
+  @media screen and (max-width: 1200px) {
+    padding: 8rem 3rem;
+  }
+
+  @media screen and (max-width: 900px) {
+    padding: 8rem 1.5rem;
+  }
+
+  @media screen and (max-width: 480px) {
+    padding: 8rem 1rem;
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 2.5rem;
     align-items: center;
+    width: 100%; // FIX: grid could shrink to content inside the flex parent
 
     @media screen and (max-width: 900px) {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    // FIX: stop long words/images from stretching grid columns past the viewport
+    > * {
+      min-width: 0;
     }
   }
 
@@ -32,6 +52,7 @@
     align-items: flex-start;
     justify-content: center;
     max-width: 620px;
+    width: 100%;
   }
 
   &__badge {
@@ -54,6 +75,12 @@
       font-size: clamp(2.25rem, 4.5vw, 4rem);
       line-height: 1.1;
       margin-bottom: 1rem;
+      overflow-wrap: anywhere; // FIX: long titles overflowing on small screens
+
+      // FIX: 2.25rem minimum is large on narrow phones
+      @media screen and (max-width: 480px) {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+      }
     }
 
     p {
@@ -76,6 +103,16 @@
       gap: 0.5rem;
       text-decoration: none;
     }
+
+    // FIX: full-width, easy-to-tap buttons on phones
+    @media screen and (max-width: 480px) {
+      width: 100%;
+
+      a {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+    }
   }
 
   &__info {
@@ -95,6 +132,15 @@
         padding: 0.25rem 0.75rem;
         margin-right: 0.5rem;
       }
+
+      @media screen and (max-width: 480px) {
+        font-size: 0.875rem;
+        padding: 0.25rem;
+
+        &:nth-child(1) {
+          margin-right: 0.25rem;
+        }
+      }
     }
   }
 
@@ -106,10 +152,20 @@
 
   &__img {
     width: 100%;
+    max-width: 100%;
     max-height: 480px;
     object-fit: cover;
     border-radius: var(--border-radius-sm);
     border: 1px solid var(--border-secondary);
+
+    // FIX: tall image pushes the text far down the page on phones
+    @media screen and (max-width: 900px) {
+      max-height: 320px;
+    }
+
+    @media screen and (max-width: 480px) {
+      max-height: 240px;
+    }
   }
 
   &--reverse {
@@ -135,7 +191,8 @@
   margin-top: 2rem;
   &__wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    // FIX: min(100%, 300px) stops cards overflowing screens narrower than 300px
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 1rem;
     margin-bottom: 1rem;
   }
@@ -160,8 +217,12 @@
       font-size: clamp(1rem, 2vw, 1.125rem);
       color: var(--text-secondary);
     }
-    &:hover {
-      transform: scale(1.05);
+
+    // FIX: scale on hover causes horizontal scroll and "sticky hover" on touch devices
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: scale(1.05);
+      }
     }
   }
 }
@@ -188,13 +249,23 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem; // FIX: keeps long questions from touching the icon
     cursor: pointer;
     font-size: clamp(1.25rem, 2vw, 1.5rem);
+    overflow-wrap: anywhere;
+
+    @media screen and (max-width: 480px) {
+      font-size: 1.125rem;
+    }
   }
   &__answer {
     font-size: 1.125rem;
     color: var(--text-secondary);
     line-height: 1.5;
+
+    @media screen and (max-width: 480px) {
+      font-size: 1rem;
+    }
 
     display: none;
     &.active {
@@ -207,12 +278,18 @@
 
 .newsletter {
   margin-top: 6.25rem;
+
+  @media screen and (max-width: 900px) {
+    margin-top: 3.5rem;
+  }
+
   &__wrapper {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 1rem;
+    text-align: center; // FIX: wrapped title looked misaligned on mobile
   }
   &__title {
     font-size: clamp(1.5rem, 4vw, 1.75rem);
@@ -224,14 +301,20 @@
     gap: 0.5rem;
     @media screen and (max-width: 480px) {
       flex-direction: column;
+
+      button {
+        width: 100%;
+      }
     }
     input {
       width: 100%;
+      min-width: 0; // FIX: inputs have an intrinsic width that can overflow flex rows
+      box-sizing: border-box;
       padding: 1rem;
       border: 1px solid var(--border-primary);
       border-radius: var(--border-radius-sm);
       background-color: var(--bg-secondary);
-      font-size: 1.125rem;
+      font-size: 1.125rem; // >=16px also prevents iOS Safari zooming on focus
       color: var(--text-primary);
       outline: none;
     }
@@ -241,6 +324,9 @@
 .error {
   &__wrapper {
     height: 100vh;
+    min-height: 100dvh; // FIX: 100vh is taller than the visible area on mobile browsers
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -257,6 +343,10 @@
     }
     h2 {
       font-size: clamp(2rem, 2vw, 4rem);
+
+      @media screen and (max-width: 480px) {
+        font-size: 1.5rem;
+      }
     }
     p {
       font-size: clamp(1rem, 1vw, 1.25rem);
@@ -266,6 +356,8 @@
   }
   &__cta {
     display: flex;
+    flex-wrap: wrap; // FIX: buttons wrap instead of overflowing
+    justify-content: center;
     gap: 0.5rem;
   }
 }
